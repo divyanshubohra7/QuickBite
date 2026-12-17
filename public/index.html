@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuickBite – Food Ordering</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Quick<span>Bite</span> 🍴</h1>
+  <button class="cartbtn" id="openCart">Cart (<span id="count">0</span>)</button>
+</header>
+
+<div class="controls">
+  <input type="search" id="search" placeholder="Search the menu…" aria-label="Search the menu">
+  <label class="veg-toggle">
+    <input type="checkbox" id="vegOnly"> Veg only
+  </label>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<main class="grid" id="grid"><p class="muted">Loading menu…</p></main>
+
+<section class="status-box">
+  <h2>Track your order</h2>
+  <p class="muted">Enter your order id and the phone number you ordered with.</p>
+  <div class="status-form">
+    <input id="statusOrderId" placeholder="Order id (e.g. QB-1A2B3C4D)">
+    <input id="statusPhone" placeholder="Phone number" inputmode="tel">
+    <button class="add" id="checkStatus">Check status</button>
+  </div>
+  <div id="statusResult" class="status-result" aria-live="polite"></div>
+</section>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastView">View cart</button></div>
+
+<aside class="panel" id="panel" aria-label="Cart and checkout">
+  <button class="close" id="closeCart">Close ✕</button>
+  <div id="cartView"><h2>Your order</h2></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

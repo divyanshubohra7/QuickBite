@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuickBite Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Quick<span>Bite</span> Admin</h1>
+  <button class="cartbtn hidden" id="logoutBtn">Log out</button>
+</header>
+
+<main class="admin-main">
+  <section id="loginView" class="admin-card">
+    <h2>Admin login</h2>
+    <form id="loginForm">
+      <input type="password" id="password" placeholder="Admin password" autocomplete="current-password" required>
+      <div class="msg" id="loginMsg"></div>
+      <button class="primary" type="submit">Log in</button>
+    </form>
+  </section>
+
+  <section id="ordersView" class="hidden">
+    <div class="warning">
+      ⚠️ <strong>UTR numbers are unverified.</strong> A customer typing a 12-digit
+      reference does not prove they paid. Check the amount and UTR in your
+      bank / UPI app first, then tick “Payment verified” and confirm the order.
+      Never deliver on UTR alone.
+    </div>
+    <div class="admin-toolbar">
+      <h2>Orders</h2>
+      <button class="add" id="refreshBtn">Refresh</button>
+    </div>
+    <div class="msg" id="ordersMsg"></div>
+    <div id="ordersList"></div>
+  </section>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
